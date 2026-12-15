@@ -348,11 +348,6 @@ footer .ftop > div > a:not(.logo){display:block;font-size:.93rem;margin-bottom:9
   </div>
  </section>
 
- <section class="wrap">
-  <div class="head-row"><div><p class="eyebrow">News &amp; advocacy</p><h2>In the know.</h2></div><a class="link arrow" href="#stories/news">All news</a></div>
-  <div class="grid3" id="homeNews"></div>
- </section>
-
  <section class="wrap section">
   <div class="head-row"><div><p class="eyebrow">Questions donors ask</p><h2>Giving, explained.</h2></div></div>
   <div class="faq">
@@ -583,7 +578,7 @@ const post=s=>'<a class="post" href="#story/'+s.id+'"><div class="thumb">'+(s.im
 const feat=s=>'<a class="feature" href="#story/'+s.id+'"><div class="img">'+(s.img?'<img src="'+s.img+'" alt="">':'')+'</div><div class="txt"><span class="chip">Featured · '+s.topic+'</span><h3>'+s.title+'</h3>'+(s.pull?'<p class="pull">“'+s.pull+'”</p>':'')+'<p class="muted">'+s.ex+'</p><div class="meta"><span>'+s.by+'</span><span class="dot">'+s.read+' min read</span></div><span class="link arrow" style="align-self:flex-start">Read the story</span></div></a>';
 const personal=ST.filter(s=>s.kind==='story'),news=ST.filter(s=>s.kind==='news');
 $('homeFeature').innerHTML=feat(personal[0]);$('homeStories').innerHTML=personal.slice(1,4).map(post).join('');
-$('homeNews').innerHTML=news.slice(0,3).map(post).join('');
+
 $('caseStudies').innerHTML=news.filter(s=>s.case).map(post).join('');
 $('qtrack').innerHTML=(h=>h+h)(DATA.quotes.map(q=>'<div class="q"><p>“'+q.q+'”</p><div><b>'+q.n+'</b><br><span>'+q.r+'</span></div></div>').join(''));
 let tab='stories',topic='All';
